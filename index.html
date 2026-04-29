@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Travel-Friendly Product</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #F0F5F2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.quiz-wrap {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 6px 32px rgba(27,58,47,0.10);
+  overflow: hidden;
+}
+ 
+/* Header */
+.quiz-eyebrow {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #1B3A2F;
+  display: inline-block;
+  padding: 0.28rem 0.85rem;
+  border-radius: 99px;
+  margin-bottom: 0.75rem;
+}
+.quiz-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.quiz-headline {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1B3A2F;
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+.quiz-sub {
+  font-size: 0.88rem;
+  color: #7A9E8C;
+  font-weight: 400;
+}
+ 
+/* Progress */
+.progress-bar-track {
+  height: 4px;
+  background: #E4EFE8;
+  border-radius: 99px;
+  margin-bottom: 1.6rem;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: #1B3A2F;
+  border-radius: 99px;
+  width: 33%;
+  transition: width 0.45s cubic-bezier(.4,0,.2,1);
+}
+ 
+/* Steps */
+.step { display: none; }
+.step.active {
+  display: block;
+  animation: riseIn 0.35s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* Question */
+.q-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A9E8C;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.q-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1B3A2F;
+  text-align: center;
+  line-height: 1.35;
+  margin-bottom: 1.25rem;
+}
+ 
+/* Option buttons */
+.options { display: flex; flex-direction: column; gap: 0.65rem; }
+ 
+.opt {
+  background: #F4F9F6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: #1B3A2F;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s, background 0.18s, transform 0.15s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.35;
+}
+.opt:hover {
+  border-color: #1B3A2F;
+  background: #E5F0E9;
+  transform: translateX(3px);
+}
+.opt-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  width: 1.6rem;
+  text-align: center;
+}
+ 
+/* Result card */
+.result-card { text-align: center; }
+ 
+.result-chip {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.85rem;
+  border-radius: 99px;
+  margin-bottom: 0.9rem;
+}
+.chip-pink     { background: #F5E0D8; color: #8C3A22; }
+.chip-lavender { background: #E4DEEE; color: #4A2E7A; }
+.chip-sage     { background: #D6EBDA; color: #1E5030; }
+.chip-moss     { background: #D0E8DC; color: #1B3A2F; }
+ 
+.result-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1B3A2F;
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
+}
+.result-desc {
+  font-size: 0.9rem;
+  color: #4E7260;
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
+}
+ 
+/* CTA */
+.cta-link {
+  display: inline-block;
+  background: #1B3A2F;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  transition: background 0.18s, transform 0.15s;
+  border: none;
+  cursor: pointer;
+}
+.cta-link:hover { background: #2C5C44; transform: translateY(-2px); }
+ 
+.restart-link {
+  display: block;
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  color: #90B8A0;
+  font-size: 0.83rem;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.restart-link:hover { color: #1B3A2F; }
+ 
+/* Divider between q and hint */
+.q-hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #A8C4B0;
+  margin-top: 1rem;
+}
+</style>
+</head>
+<body>
+ 
+<div class="quiz-wrap">
+ 
+  <div class="quiz-header">
+    <div><span class="quiz-eyebrow">✈️ Travel Quiz</span></div>
+    <div class="quiz-headline">Find Your Travel-Friendly Product</div>
+    <div class="quiz-sub">2 quick questions — 1 perfect pick</div>
+  </div>
+ 
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+ 
+  <!-- Step 1 -->
+  <div class="step active" id="step-1">
+    <div class="q-label">Question 1 of 2</div>
+    <div class="q-text">What kind of travel experience are you after?</div>
+    <div class="options">
+      <button class="opt" onclick="goStep2()">
+        <span class="opt-icon">😌</span>
+        <span>Relax and unwind on the way there</span>
+      </button>
+      <button class="opt" onclick="showResult('morning')">
+        <span class="opt-icon">☀️</span>
+        <span>A natural energy boost for the morning flight</span>
+      </button>
+      <button class="opt" onclick="showResult('cbd')">
+        <span class="opt-icon">🌿</span>
+        <span>Calm the travel nerves — no high needed</span>
+      </button>
+    </div>
+    <div class="q-hint">Tap any option to continue</div>
+  </div>
+ 
+  <!-- Step 2 -->
+  <div class="step" id="step-2">
+    <div class="q-label">Question 2 of 2</div>
+    <div class="q-text">How strong do you want to go?</div>
+    <div class="options">
+      <button class="opt" onclick="showResult('chillout')">
+        <span class="opt-icon">🌊</span>
+        <span>Mellow — a light, easygoing lift</span>
+      </button>
+      <button class="opt" onclick="showResult('delta50')">
+        <span class="opt-icon">🚀</span>
+        <span>Full effect — I want to really feel it</span>
+      </button>
+    </div>
+    <div class="q-hint">Almost there!</div>
+  </div>
+ 
+  <!-- Result: Morning Delta-9 -->
+  <div class="step" id="result-morning">
+    <div class="result-card">
+      <div class="result-chip chip-sage">Your Pick ✨</div>
+      <div class="result-name">Morning Delta-9 THC Gummies</div>
+      <div class="result-desc">A blend of 5mg Delta-9 THC, 2mg THCv, and 2.4 mcg Vitamin B12 for a balanced, energizing start to your travel day. Fast-acting — feel it in under 15 minutes.</div>
+      <a class="cta-link" href="https://mood.com/product/morning-delta-9-thc-gummies" target="_blank">Shop Morning Gummies →</a>
+      <button class="restart-link" onclick="restart()">Start over</button>
+    </div>
+  </div>
+ 
+  <!-- Result: Pure Relief CBD -->
+  <div class="step" id="result-cbd">
+    <div class="result-card">
+      <div class="result-chip chip-lavender">Your Pick ✨</div>
+      <div class="result-name">Pure Relief CBD Gummies</div>
+      <div class="result-desc">Non-psychoactive CBD in 500mg or 1000mg options. A great travel companion when you want to feel at ease and support a calm state of mind — without any high.</div>
+      <a class="cta-link" href="https://mood.com/product/pure-relief-cbd-gummies" target="_blank">Shop CBD Gummies →</a>
+      <button class="restart-link" onclick="restart()">Start over</button>
+    </div>
+  </div>
+ 
+  <!-- Result: Chillout 25mg -->
+  <div class="step" id="result-chillout">
+    <div class="result-card">
+      <div class="result-chip chip-pink">Your Pick ✨</div>
+      <div class="result-name">Chillout 25mg Delta-8 THC Gummies</div>
+      <div class="result-desc">25mg Delta-8 THC and 25mg CBD for a mellow, easygoing experience that can last for hours. A perfect pick for a long, relaxing flight.</div>
+      <a class="cta-link" href="https://mood.com/product/chillout-25mg-delta-8-thc-gummies" target="_blank">Shop Chillout Gummies →</a>
+      <button class="restart-link" onclick="restart()">Start over</button>
+    </div>
+  </div>
+ 
+  <!-- Result: 50mg Delta-8 -->
+  <div class="step" id="result-delta50">
+    <div class="result-card">
+      <div class="result-chip chip-moss">Your Pick ✨</div>
+      <div class="result-name">50mg Delta-8 Gummies</div>
+      <div class="result-desc">50mg Delta-8 THC and 50mg CBD for a full, classic experience. Feel the effects within 45 minutes to two hours — great for long travel days.</div>
+      <a class="cta-link" href="https://mood.com/product/50mg-delta-8-gummies" target="_blank">Shop 50mg Gummies →</a>
+      <button class="restart-link" onclick="restart()">Start over</button>
+    </div>
+  </div>
+ 
+</div>
+ 
+<script>
+  var progressFill = document.getElementById('progressFill');
+ 
+  function hideAll() {
+    document.querySelectorAll('.step').forEach(function(el) {
+      el.classList.remove('active');
+    });
+  }
+ 
+  function goStep2() {
+    hideAll();
+    document.getElementById('step-2').classList.add('active');
+    progressFill.style.width = '66%';
+  }
+ 
+  function showResult(type) {
+    hideAll();
+    document.getElementById('result-' + type).classList.add('active');
+    progressFill.style.width = '100%';
+  }
+ 
+  function restart() {
+    hideAll();
+    document.getElementById('step-1').classList.add('active');
+    progressFill.style.width = '33%';
+  }
+</script>
+ 
+</body>
+</html>
